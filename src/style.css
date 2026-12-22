@@ -1,0 +1,97 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  box-sizing: border-box;
+  display: grid;
+  grid-template:
+    'stage stage stage' minmax(0, 1fr)
+    'move pause fire' auto
+    / auto minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overflow: hidden;
+  background: #050b14;
+}
+
+#stage {
+  grid-area: stage;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.pad {
+  display: none;
+  gap: 12px;
+  padding: 16px;
+}
+
+.move {
+  grid-area: move;
+}
+
+.pause {
+  grid-area: pause;
+  padding-inline: 0;
+  justify-content: center;
+  align-items: center;
+}
+
+.fire {
+  grid-area: fire;
+}
+
+.pad button {
+  width: clamp(56px, 19vw, 72px);
+  height: clamp(56px, 19vw, 72px);
+  padding: 0;
+  border: 2px solid #ffd27a;
+  border-radius: 16px;
+  background: #0b2036;
+  color: #ffd27a;
+  font-size: 24px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#pause {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+.pad button:active {
+  background: #1d4468;
+}
+
+/* Les boutons n'apparaissent que si l'appareil dispose d'un écran tactile. */
+@media (any-pointer: coarse) {
+  .pad {
+    display: flex;
+  }
+}
+
+/* Téléphone couché : les commandes passent de chaque côté pour laisser toute la hauteur au jeu. */
+@media (any-pointer: coarse) and (orientation: landscape) {
+  body {
+    grid-template:
+      'move stage pause' auto
+      'move stage fire' minmax(0, 1fr)
+      / auto minmax(0, 1fr) auto;
+  }
+
+  .pad {
+    align-items: end;
+  }
+}
